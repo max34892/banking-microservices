@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+
+  customer-service:
+    build: ./Bank__Entity1_customer
+    ports:
+      - "8001:8000"
+    networks:
+      - bank-network
+
+  account-service:
+    build: ./Bank_Entity2_Accounts
+    ports:
+      - "8002:8000"
+    networks:
+      - bank-network
+    depends_on:
+      - customer-service
+
+  transaction-service:
+    build: ./Bank_Entity_Transaction
+    ports:
+      - "8003:8000"
+    networks:
+      - bank-network
+    depends_on:
+      - account-service
+
+networks:
+  bank-network:
+    driver: bridge

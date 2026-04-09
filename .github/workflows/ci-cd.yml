@@ -2,7 +2,10 @@ name: Microservices CI/CD
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   build-and-push:
@@ -19,16 +22,13 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build transaction-service
-        run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/transaction-service ./transaction_service
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/transaction-service ./Bank_Entity_Transaction
 
       - name: Build account-service
-        run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/account-service ./account_service
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/account-service ./Bank_Entity2_Accounts
 
       - name: Build customer-service
-        run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/customer-service ./customer_service
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/customer-service ./Bank__Entity1_customer
 
       - name: Push images
         run: |
